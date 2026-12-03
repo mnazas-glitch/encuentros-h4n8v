@@ -49,55 +49,109 @@ a.tarjeta:hover,a.tarjeta:focus-visible{border-color:var(--acc);outline:none;tra
 button.enlace{background:none;border:0;padding:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
 @media (max-width:560px){.sincronica{grid-template-columns:1fr;gap:6px}.numero{font-size:2rem}}
 
-.jornada{display:grid;grid-template-columns:110px 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-.jornada + .jornada{margin-top:14px}
-.jornada ol{margin:6px 0 14px;padding-left:1.2em;color:var(--muted)}
-.jornada li{margin:2px 0}
-.estado-llave{font-size:.85rem;color:var(--muted)}
-.estado-llave.abierta{color:var(--ok)}
+.hero{position:relative;min-height:min(78vh,700px);display:flex;align-items:flex-end;overflow:hidden;margin:0}
+.hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%;transform:scale(1.04);animation:acercar 18s ease-out forwards}
+@keyframes acercar{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,20,.25) 0%,rgba(10,15,20,.55) 50%,var(--bg) 100%),linear-gradient(90deg,rgba(10,15,20,.85) 0%,rgba(10,15,20,0) 70%)}
+.hero-texto{position:relative;z-index:1;width:100%;max-width:1040px;margin:0 auto;padding:clamp(80px,14vh,140px) 16px 34px;color:#e8f0f7}
+.hero h1{font-size:clamp(2.2rem,5.6vw,4.2rem);line-height:1.05;max-width:15ch;margin:14px 0 0;color:#fff}
+.hero .lema{font:italic 400 clamp(1.1rem,2vw,1.45rem)/1.4 "Source Serif 4",Georgia,serif;color:#bfe9f5;max-width:40ch;margin:16px 0 0}
+.hero .volver{color:#c9d6e2}
+.hero .antetitulo{color:#7fdcf2}
+.ruta{margin:30px 0 0;max-width:46rem}
+.ruta-titulo{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#a9bccd;margin:0 0 12px}
+.ruta-linea{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+.ruta-linea:before{content:"";position:absolute;left:12px;right:12px;top:11px;height:2px;background:rgba(233,240,247,.2)}
+.nodo{position:relative;text-decoration:none;color:#e8f0f7;padding:0 8px 0 0}
+.nodo i{display:block;width:24px;height:24px;border-radius:50%;border:2px solid rgba(233,240,247,.45);background:#0a0f14;position:relative;z-index:1;transition:all .4s}
+.nodo b{display:block;font:600 .75rem "IBM Plex Sans",sans-serif;color:#a9bccd;margin:10px 0 2px;letter-spacing:.06em}
+.nodo span{display:block;font-size:.85rem;line-height:1.3}
+.nodo.abierta i{border-color:#4cc9e8;background:#4cc9e8;box-shadow:0 0 0 5px rgba(76,201,232,.2)}
+.nodo.abierta b{color:#4cc9e8}
+.docente{display:flex;gap:16px;align-items:center;margin:0 0 30px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.docente img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--acc)}
+.docente p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.docente b{color:var(--ink);font:600 1.08rem "Source Serif 4",Georgia,serif}
+.jornada{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 24px}
+.j-portada{position:relative;min-height:240px;display:flex;align-items:flex-end;overflow:hidden;color:#e8f0f7}
+.j-portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.jornada:hover .j-portada img{transform:scale(1.03)}
+.j-portada:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,20,.05),rgba(10,15,20,.92))}
+.j-texto{position:relative;z-index:1;padding:22px 24px;width:100%}
+.j-texto .antetitulo{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7fdcf2}
+.j-texto h3{font-size:clamp(1.4rem,2.8vw,2rem);margin:4px 0 0;color:#fff}
+.j-estado{font:600 .72rem "IBM Plex Sans",sans-serif;letter-spacing:.08em;padding:3px 10px;border-radius:999px;border:1px solid rgba(233,240,247,.4);color:#e8f0f7;text-transform:none}
+.j-estado.abierta{border-color:#4cc9e8;color:#4cc9e8}
+.j-cuerpo{padding:18px 24px 22px;display:grid;gap:14px}
+.sesiones{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sesiones li{display:flex;gap:14px;align-items:center;color:var(--ink)}
+.miniatura{width:86px;height:48px;border-radius:6px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.sesiones small{display:block;color:var(--acc);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.banda{position:relative;min-height:300px;display:flex;align-items:flex-end;overflow:hidden;border-radius:16px;margin:14px 0 26px;color:#e8f0f7}
+.banda img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banda:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,20,.1),rgba(10,15,20,.92))}
+.banda .j-texto h1{color:#fff;margin:6px 0 4px}
+.banda .bajada{color:#c9d6e2;margin:0}
+.sesion{display:grid;grid-template-columns:220px 1fr;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sesion + .sesion{margin-top:14px}
+.sesion .foto{position:relative;min-height:130px}
+.sesion .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sesion .cuerpo{padding:18px 20px}
+.sesion small{color:var(--acc);font-weight:600;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
 .bloque-video{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 18px}
-@media (max-width:560px){.jornada{grid-template-columns:1fr;gap:6px}}
+@media (max-width:620px){.sesion{grid-template-columns:1fr}.sesion .foto{min-height:150px}.ruta-linea{grid-template-columns:repeat(2,1fr);row-gap:14px}.ruta-linea:before{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero-foto{transform:none}}
 </style></head>
 <body>
-<div class="envoltura">
+<header class="hero">
+<img class="hero-foto" src="media/hero.webp" alt="Camino de tierra hacia la ciudad iluminada al atardecer" fetchpriority="high">
+<div class="hero-texto">
 <a class="volver" href="../">Portada del aula</a>
-<header class="cabecera">
-<div class="antetitulo">Licenciatura en Psicología, opción de grado, Universidad del Istmo</div>
+<div class="antetitulo" style="margin-top:18px">Licenciatura en Psicología, opción de grado, Universidad del Istmo</div>
 <h1>Aspectos Sociales de la Salud Pública</h1>
-<p class="bajada">Aquí quedan las presentaciones de cada sesión y la grabación de cada jornada, partida por tema. Las presentaciones son la versión de estudio: cada lámina trae una nota con una pista, un ejemplo o una lectura para ampliar (botón Nota). Las actividades, los foros y las calificaciones están en Canvas.</p>
-<p class="firma">Dr. Manuel S. Nazas R., docente del curso. Jornadas sincrónicas por Teams, viernes de 6:00 a 10:00 p. m.</p>
-</header>
-<article class="jornada">
-<div class="numero"><small>Jornada</small>1</div>
-<div><div class="meta">Viernes 4 de diciembre de 2026</div>
-<h3 style="font-size:1.3rem;margin:2px 0 4px">La salud en la sociedad, la salud pública y la APS</h3>
-<ol><li>La salud y la enfermedad a través de las sociedades</li><li>Salud pública, medicina curativa, preventiva y social</li><li>APS, seguridad social y condiciones de vida en Panamá</li></ol>
+<p class="lema">La salud se decide en la calle, en la casa y en el trabajo antes que en el consultorio.</p>
+<nav class="ruta" aria-label="Jornadas del curso"><p class="ruta-titulo">Su recorrido: se enciende cada jornada que ya abrió</p>
+<div class="ruta-linea"><a class="nodo" href="#jornada-1" data-cid="aspectos-sociales-j1"><i></i><b>JORNADA 1</b><span>Salud, sociedad y APS</span></a><a class="nodo" href="#jornada-2" data-cid="aspectos-sociales-j2"><i></i><b>JORNADA 2</b><span>Determinantes e indicadores</span></a><a class="nodo" href="#jornada-3" data-cid="aspectos-sociales-j3"><i></i><b>JORNADA 3</b><span>La red y quién paga</span></a><a class="nodo" href="#jornada-4" data-cid="aspectos-sociales-j4"><i></i><b>JORNADA 4</b><span>El hospital del futuro</span></a></div></nav>
+</div></header>
+<div class="envoltura" style="padding-top:12px">
+<div class="docente"><img src="media/docente.webp" alt="Retrato del Dr. Manuel S. Nazas R.">
+<p><b>Dr. Manuel S. Nazas R.</b><br>Médico epidemiólogo, docente del curso. Jornadas sincrónicas por Teams, viernes de 6:00 a 10:00 p. m.</p></div>
+<p class="bajada" style="margin-bottom:26px">Aquí quedan las presentaciones de cada sesión y la grabación de cada jornada, partida por tema. Las presentaciones son la versión de estudio: cada lámina trae una nota con una pista, un ejemplo o una lectura para ampliar (botón Nota). Las actividades, los foros y las calificaciones están en Canvas.</p>
+<article class="jornada" id="jornada-1">
+<div class="j-portada"><img src="media/jornada1.webp" alt="Entrada de un centro de salud de barrio con la luz de la tarde" loading="lazy">
+<div class="j-texto"><div class="antetitulo"><span>Jornada 1, Viernes 4 de diciembre de 2026</span>
+<span class="j-estado" data-cid="aspectos-sociales-j1">Con llave</span></div>
+<h3>La salud en la sociedad, la salud pública y la APS</h3></div></div>
+<div class="j-cuerpo"><ul class="sesiones"><li><img class="miniatura" src="media/s01.webp" alt="" loading="lazy"><span><small>Sesión 1</small>La salud y la enfermedad a través de las sociedades</span></li><li><img class="miniatura" src="media/s02.webp" alt="" loading="lazy"><span><small>Sesión 2</small>Salud pública, medicina curativa, preventiva y social</span></li><li><img class="miniatura" src="media/s03.webp" alt="" loading="lazy"><span><small>Sesión 3</small>APS, seguridad social y condiciones de vida en Panamá</span></li></ul>
 <div class="acciones"><a class="boton" href="j1/">Abrir la Jornada 1</a>
-<span class="estado-llave" data-cid="aspectos-sociales-j1">Se abre con la llave de la Jornada 1, que se publica en Canvas el día de la jornada.</span></div>
+<span class="meta" style="align-self:center">Se abre con la llave de la Jornada 1, que se publica en Canvas el día de la jornada.</span></div>
 </div></article>
-<article class="jornada">
-<div class="numero"><small>Jornada</small>2</div>
-<div><div class="meta">Viernes 11 de diciembre de 2026</div>
-<h3 style="font-size:1.3rem;margin:2px 0 4px">Determinantes, indicadores y organización de los servicios</h3>
-<ol><li>Determinantes sociales y modelos de análisis</li><li>Indicadores de salud</li><li>Formas de organización de los servicios</li></ol>
+<article class="jornada" id="jornada-2">
+<div class="j-portada"><img src="media/jornada2.webp" alt="Consultorio de un centro de salud rural con la médica y un paciente" loading="lazy">
+<div class="j-texto"><div class="antetitulo"><span>Jornada 2, Viernes 11 de diciembre de 2026</span>
+<span class="j-estado" data-cid="aspectos-sociales-j2">Con llave</span></div>
+<h3>Determinantes, indicadores y organización de los servicios</h3></div></div>
+<div class="j-cuerpo"><ul class="sesiones"><li><img class="miniatura" src="media/s04.webp" alt="" loading="lazy"><span><small>Sesión 4</small>Determinantes sociales y modelos de análisis</span></li><li><img class="miniatura" src="media/s05.webp" alt="" loading="lazy"><span><small>Sesión 5</small>Indicadores de salud</span></li><li><img class="miniatura" src="media/s06.webp" alt="" loading="lazy"><span><small>Sesión 6</small>Formas de organización de los servicios</span></li></ul>
 <div class="acciones"><a class="boton" href="j2/">Abrir la Jornada 2</a>
-<span class="estado-llave" data-cid="aspectos-sociales-j2">Se abre con la llave de la Jornada 2, que se publica en Canvas el día de la jornada.</span></div>
+<span class="meta" style="align-self:center">Se abre con la llave de la Jornada 2, que se publica en Canvas el día de la jornada.</span></div>
 </div></article>
-<article class="jornada">
-<div class="numero"><small>Jornada</small>3</div>
-<div><div class="meta">Viernes 18 de diciembre de 2026</div>
-<h3 style="font-size:1.3rem;margin:2px 0 4px">Descentralización, la red y quién paga</h3>
-<ol><li>Descentralización y sectorización del sistema panameño</li><li>Referencia y contrarreferencia</li><li>Financiamiento y formas de pago</li></ol>
+<article class="jornada" id="jornada-3">
+<div class="j-portada"><img src="media/jornada3.webp" alt="Camino de tierra entre montañas con neblina" loading="lazy">
+<div class="j-texto"><div class="antetitulo"><span>Jornada 3, Viernes 18 de diciembre de 2026</span>
+<span class="j-estado" data-cid="aspectos-sociales-j3">Con llave</span></div>
+<h3>Descentralización, la red y quién paga</h3></div></div>
+<div class="j-cuerpo"><ul class="sesiones"><li><img class="miniatura" src="media/s07.webp" alt="" loading="lazy"><span><small>Sesión 7</small>Descentralización y sectorización del sistema panameño</span></li><li><img class="miniatura" src="media/s08.webp" alt="" loading="lazy"><span><small>Sesión 8</small>Referencia y contrarreferencia</span></li><li><img class="miniatura" src="media/s09.webp" alt="" loading="lazy"><span><small>Sesión 9</small>Financiamiento y formas de pago</span></li></ul>
 <div class="acciones"><a class="boton" href="j3/">Abrir la Jornada 3</a>
-<span class="estado-llave" data-cid="aspectos-sociales-j3">Se abre con la llave de la Jornada 3, que se publica en Canvas el día de la jornada.</span></div>
+<span class="meta" style="align-self:center">Se abre con la llave de la Jornada 3, que se publica en Canvas el día de la jornada.</span></div>
 </div></article>
-<article class="jornada">
-<div class="numero"><small>Jornada</small>4</div>
-<div><div class="meta">Fecha de reposición por confirmar</div>
-<h3 style="font-size:1.3rem;margin:2px 0 4px">El hospital del futuro y la defensa del proyecto</h3>
-<ol><li>El hospital del futuro</li><li>La misión social del hospital moderno</li><li>Defensa del proyecto final</li></ol>
+<article class="jornada" id="jornada-4">
+<div class="j-portada"><img src="media/jornada4.webp" alt="Pasillo de hospital con un ventanal al atardecer" loading="lazy">
+<div class="j-texto"><div class="antetitulo"><span>Jornada 4, Fecha de reposición por confirmar</span>
+<span class="j-estado" data-cid="aspectos-sociales-j4">Con llave</span></div>
+<h3>El hospital del futuro y la defensa del proyecto</h3></div></div>
+<div class="j-cuerpo"><ul class="sesiones"><li><img class="miniatura" src="media/s10.webp" alt="" loading="lazy"><span><small>Sesión 10</small>El hospital del futuro</span></li><li><img class="miniatura" src="media/s11.webp" alt="" loading="lazy"><span><small>Sesión 11</small>La misión social del hospital moderno</span></li><li><img class="miniatura" src="media/defensa.webp" alt="" loading="lazy"><span><small>Guía</small>Defensa del proyecto final</span></li></ul>
 <div class="acciones"><a class="boton" href="j4/">Abrir la Jornada 4</a>
-<span class="estado-llave" data-cid="aspectos-sociales-j4">Se abre con la llave de la Jornada 4, que se publica en Canvas el día de la jornada.</span></div>
+<span class="meta" style="align-self:center">Se abre con la llave de la Jornada 4, que se publica en Canvas el día de la jornada.</span></div>
 </div></article>
 <div class="nota pie"><span>Las grabaciones traen la voz y el nombre de sus compañeros: son solo para el grupo. No las descargue ni las comparta.</span>
 <button class="enlace" type="button" id="cerrar">Cerrar el curso en este equipo</button></div>
@@ -120,9 +174,10 @@ function olvidarClave(c){try{localStorage.removeItem('udi-clave-'+c);sessionStor
 
 (function(){
 var C=["aspectos-sociales-j1", "aspectos-sociales-j2", "aspectos-sociales-j3", "aspectos-sociales-j4"];
-document.querySelectorAll('.estado-llave').forEach(function(e){
-  if(claveGuardada(e.dataset.cid)){ e.textContent='Abierta en este equipo.'; e.classList.add('abierta'); }
+document.querySelectorAll('.j-estado').forEach(function(e){
+  if(claveGuardada(e.dataset.cid)){ e.textContent='Abierta en este equipo'; e.classList.add('abierta'); }
 });
+document.querySelectorAll('.nodo').forEach(function(e){ if(claveGuardada(e.dataset.cid)) e.classList.add('abierta'); });
 document.getElementById('cerrar').onclick=function(){ C.forEach(olvidarClave); location.reload(); };
 })();
 </script>
