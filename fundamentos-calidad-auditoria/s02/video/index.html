@@ -104,7 +104,7 @@ function estado(t,err,p){ var e=document.createElement('div'); e.id='estado'; e.
   var m=$('marco'); m.innerHTML=''; m.appendChild(e); return e; }
 PARTES.forEach(function(p,i){
   var b=document.createElement('button'); b.className='parte'; b.type='button';
-  b.innerHTML='<small>Parte '+(i+1)+' de '+PARTES.length+'</small><b></b><span>'+p.min+' minutos'+(p.mb?', '+p.mb+' MB':'')+'</span>';
+  b.innerHTML='<small>Parte '+(i+1)+' de '+PARTES.length+'</small><b></b><span>'+(p.min<=1?'1 minuto':p.min+' minutos')+(p.mb?', '+p.mb+' MB':'')+'</span>';
   b.querySelector('b').textContent=p.titulo; b.onclick=function(){ver(i,b);}; $('partes').appendChild(b);
 });
 function pedirClave(i,boton,msg){
