@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grabación de la jornada 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f14;--panel:#121a22;--panel2:#16202a;--ink:#e8f0f7;--muted:#9fb0c1;--line:#24313d;
+  --acc:#4cc9e8;--acc-ink:#062330;--ok:#6fd19a;--alert:#ff8a8a;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f5f7f9;--panel:#ffffff;--panel2:#eef3f7;
+  --ink:#13202b;--muted:#566676;--line:#d6dee6;--acc:#0b7fa3;--acc-ink:#ffffff;--ok:#1d7a4a;--alert:#b3261e;color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+a{color:var(--acc)}
+.envoltura{max-width:1040px;margin:0 auto;padding:32px 16px 72px}
+.antetitulo{color:var(--acc);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.2;margin:.25em 0 .4em}
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+h2{font-size:1.5rem}
+.bajada{color:var(--muted);max-width:66ch;margin:0 0 8px}
+.cabecera{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:28px}
+.firma{color:var(--muted);font-size:.92rem;margin-top:14px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.tarjeta{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px}
+a.tarjeta{color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.tarjeta:hover,a.tarjeta:focus-visible{border-color:var(--acc);outline:none;transform:translateY(-2px)}
+.tarjeta h2,.tarjeta h3{margin:0}
+.meta{color:var(--muted);font-size:.9rem}
+.sincronica{display:grid;grid-template-columns:96px 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sincronica + .sincronica{margin-top:14px}
+.numero{font:600 2.6rem/1 "Source Serif 4",Georgia,serif;color:var(--acc)}
+.numero small{display:block;font:600 .72rem "IBM Plex Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.tesis{font-family:"Source Serif 4",Georgia,serif;font-size:1.12rem;margin:4px 0 12px;color:var(--ink)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px}
+.boton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;font:600 .95rem "IBM Plex Sans",sans-serif;
+  text-decoration:none;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink);cursor:pointer}
+.boton.secundario{background:transparent;color:var(--acc)}
+.pendiente{color:var(--muted);font-size:.92rem;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;display:inline-block}
+.candado{max-width:520px;margin:10vh auto 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+.candado form{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.candado input{flex:1 1 220px;min-height:46px;font:17px "IBM Plex Sans",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.candado input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.error{color:var(--alert);min-height:1.4em;margin:6px 0 0}
+.nota{color:var(--muted);font-size:.88rem;margin-top:36px;border-top:1px solid var(--line);padding-top:14px}
+.volver{color:var(--muted);text-decoration:none;font-size:.92rem}
+.volver:hover{color:var(--acc)}
+.pie{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+button.enlace{background:none;border:0;padding:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
+@media (max-width:560px){.sincronica{grid-template-columns:1fr;gap:6px}.numero{font-size:2rem}}
+
+.partes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:22px 0}
+.parte{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.parte.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.parte small{color:var(--acc);font-weight:600;letter-spacing:.04em}
+.parte b{font-size:1.02rem;line-height:1.3}
+.parte span{color:var(--muted);font-size:.85rem}
+.marco{background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;max-width:100%;display:grid;place-items:center}
+video{width:100%;height:100%;display:block}
+.estado{color:#c9d4de;text-align:center;padding:20px}
+.estado.error{color:var(--alert)}
+.barra{height:6px;background:#2a3540;border-radius:3px;overflow:hidden;width:min(320px,70vw);margin:10px auto 0}
+.barra i{display:block;height:100%;width:0;background:var(--acc)}
+.momentos{margin-top:16px;display:grid;gap:6px}
+.momentos button{display:flex;gap:12px;align-items:baseline;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;padding:8px 12px;cursor:pointer;text-align:left;min-height:44px}
+.momentos button:hover,.momentos button:focus-visible{border-color:var(--acc);outline:none}
+.momentos code{color:var(--acc);font:600 .9rem "IBM Plex Mono",Consolas,monospace;min-width:56px}
+.pedir{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.pedir input{min-height:44px;font:16px "IBM Plex Sans",sans-serif;padding:8px 12px;border-radius:10px;border:1px solid #33414e;background:#0d141b;color:#e8f0f7}
+</style></head><body>
+<div class="envoltura">
+<a class="volver" href="../">Volver a la jornada</a>
+<header class="cabecera" style="margin-top:14px">
+<div class="antetitulo">Aspectos Sociales de la Salud Pública, jornada 3</div>
+<h1>Descentralización, la red y quién paga</h1>
+<p class="bajada">Grabación del encuentro del viernes 18 de diciembre de 2026, partida por tema. Elija una parte: se descarga cifrada y se abre en este navegador con la llave de la Jornada 3. Debajo del video están los momentos de cada lámina para saltar directo.</p>
+</header>
+<div class="partes" id="partes"></div>
+<div class="marco" id="marco"><div class="estado" id="estado">Elija una parte para verla.</div></div>
+<div class="momentos" id="momentos"></div>
+<p class="nota">El video trae la voz y el nombre de sus compañeros: es solo para el grupo del curso. No lo descargue ni lo comparta fuera del aula. Las presentaciones, con sus notas de estudio y sus fuentes, están en la página del curso.</p>
+</div>
+<script>
+
+function normClave(s){return s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'-');}
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+async function llaveDe(clave,sal,it){
+  var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(normClave(clave)),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:sal,iterations:it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+async function abrirCon(d,clave){
+  try{var k=await llaveDe(clave,b64(d.s),d.it); return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},k,b64(d.c)));}
+  catch(e){return null;}
+}
+function claveGuardada(c){try{return localStorage.getItem('udi-clave-'+c)||sessionStorage.getItem('udi-clave-'+c);}catch(e){return null;}}
+function guardarClave(c,v){try{localStorage.setItem('udi-clave-'+c,v);}catch(e){} try{sessionStorage.setItem('udi-clave-'+c,v);}catch(e){}}
+function olvidarClave(c){try{localStorage.removeItem('udi-clave-'+c);sessionStorage.removeItem('udi-clave-'+c);}catch(e){}}
+
+(function(){
+var C='aspectos-sociales-j3', PARTES=[{"archivo": "j3_parte1.bin", "titulo": "Apertura: la ruta de la jornada y la devolución del Hito 2", "min": 18, "mb": 22.3, "momentos": [[4, "Bienvenida: la jornada 3"], [168, "El Hito 2 sigue abierto hasta el domingo"], [397, "La ruta de la noche: sesiones 6 a 9"], [427, "Daniela, de dónde partimos"], [499, "Descentralizar, delegar y devolver: los tres verbos"], [689, "Devolución del Hito 2: ponderación y barras por criterio"], [832, "Lo logrado y el error más repetido: el nudo no es la norma"], [959, "Una norma es un deber, no un nudo crítico"], [1020, "Lo que falta del trabajo final y las grabaciones"]]}, {"archivo": "j3_parte2.bin", "titulo": "Sesión 6: qué forma de organizar los servicios atiende bien a Daniela", "min": 50, "mb": 56.8, "momentos": [[4, "Sesión 6: qué forma de organizar los servicios atiende bien"], [191, "El hospital no es una isla, tampoco es el centro"], [293, "Medio siglo de redes: de Alma Ata a la OPS"], [475, "Servicios centrados en las personas, no en el trabajador de salud"], [635, "El modelo curativo y Daniela en el radar"], [753, "El triage y el diseño que no conecta a Daniela"], [862, "El marco renovado de redes: quién decide, cómo se paga"], [1009, "Los 18 atributos del marco 2025"], [1119, "La referencia y la contrarreferencia en la práctica"], [1255, "Dos sistemas de información que no se hablan"], [1545, "Territorio y población de responsabilidad"], [1613, "Pregunta al aula: qué es rendir cuentas"], [2017, "El primer nivel y los que quedan fuera del radar"], [2139, "La guía de la OMS: siete servicios comunitarios de salud mental"], [2221, "Hospitales generales integrados a la comunidad"], [2288, "Pregunta al aula: consultor aislado o red comunitaria"], [2513, "El tamizaje en escuelas y universidades"], [2540, "Momento 7: qué modelo recibe a Daniela"], [2642, "Los modelos descartados y la respuesta"], [2686, "Complete la frase para el problema de su equipo"]]}, {"archivo": "j3_parte3.bin", "titulo": "Sesión 7: quién decide sobre el servicio, descentralización y sectorización", "min": 47, "mb": 51.8, "momentos": [[4, "Sesión 7: quién decide sobre el servicio"], [104, "Momento 8: quién decide, cinco opciones"], [204, "Descentralizar: los tres escalones"], [466, "Panamá no llegó al último escalón"], [595, "Dos caminos de la descentralización en Panamá"], [800, "Bloque 2: regiones de salud y sectorización"], [1073, "Conocer la población de responsabilidad"], [1275, "Presupuesto, convenios de gestión y pago por desempeño"], [1362, "La extensión de cobertura en Chiriquí"], [1517, "La ley 364 y el psicólogo en la red"], [1594, "Bloque 3: Ministerio y Caja, una red integrada"], [1966, "Los convenios de compensación y la Constitución"], [2108, "La ley 462 y el decreto 26: cuatro verbos de la integración"], [2169, "Qué escalón describe el artículo 120"], [2468, "Qué dice la evidencia sobre descentralizar"], [2556, "El signo de la descentralización depende del marco"], [2694, "Encargo por equipo: qué nivel decide sobre su servicio"]]}, {"archivo": "j3_parte4.bin", "titulo": "Sesión 8: dónde se pierde Daniela, referencia y contrarreferencia", "min": 47, "mb": 54.3, "momentos": [[4, "Sesión 8: dónde se pierde Daniela"], [74, "Daniela entra por el primer nivel"], [170, "Bloque A: referir y responder"], [220, "Quién puede referir"], [698, "La pirámide: el primer nivel debe resolver"], [854, "El SURCO: sistema único de referencia y contrarreferencia"], [998, "Qué debe llevar la hoja de referencia"], [1235, "Bloque B: dónde se rompe la red"], [1397, "Cuántos médicos reciben la contrarreferencia en América Latina"], [1595, "Cada servicio con su propio expediente"], [1740, "Pregunta al aula: qué ayudaría a que la respuesta vuelva"], [1893, "Bloque C: la ruta de salud mental con lentes de psicología"], [2031, "La ley 364 y el decreto 61 ante una crisis"], [2079, "Panamá cumple 3 de 5 criterios de integración"], [2179, "Daniela con un dato nuevo: dónde se perdió"], [2392, "Saturación o ineficiencia del sistema"], [2650, "La respuesta que vuelve: encargo al equipo"], [2726, "Los nudos que más se repitieron: la ida, la vuelta y el seguimiento"]]}, {"archivo": "j3_parte5.bin", "titulo": "Sesión 9: quién paga, de dónde sale el dinero y cómo se paga", "min": 30, "mb": 30.8, "momentos": [[4, "Sesión 9: quién paga la atención de Daniela"], [58, "De dónde sale el dinero de la salud y dónde se junta"], [96, "Financiar es recaudar, mancomunar y comprar"], [328, "El pago de bolsillo no mancomuna"], [482, "Gasto catastrófico y empobrecimiento"], [675, "El gasto de bolsillo de Panamá frente a la región"], [1081, "La compensación de costos entre la Caja y el Ministerio"], [1347, "Comprar: qué, a quién, cómo se paga y qué se vigila"], [1447, "Qué conducta premia cada forma de pago"], [1586, "Qué dice la evidencia: la revisión Cochrane"], [1725, "Cómo paga Panamá"]]}, {"archivo": "j3_parte6.bin", "titulo": "El dinero de la salud mental y la pregunta del momento 10", "min": 10, "mb": 12.1, "momentos": [[4, "El dinero de la salud mental"], [65, "Panamá declara 1.5 % del gasto público para la salud mental"], [179, "La ley 364, el decreto 61 y la partida sin nombre"], [257, "La carga de los trastornos mentales y lo que devuelve tratarlos"], [327, "Momento 10: quién paga la terapia de Daniela"], [452, "El camino del dinero tiene matices"], [506, "Encargo: siga el dinero de su propio problema"]]}, {"archivo": "j3_parte7.bin", "titulo": "Síntesis de la noche, lo que falta del trabajo final y despedida", "min": 11, "mb": 67.9, "momentos": [[4, "Síntesis: la red de Daniela por dentro"], [107, "Dudas sobre el Hito 2 y el documento propio"], [159, "Lo que falta del trabajo final"], [250, "La defensa: 10 minutos de exposición y 5 de preguntas"], [344, "El Foro 2 y los pendientes"], [416, "Realimentación y correcciones para los equipos"], [557, "Extensión del documento: 8 páginas"], [575, "Dónde quedan las indicaciones de la defensa"], [631, "Despedida"]]}], ITER=200000, urlActual=null, $=function(x){return document.getElementById(x);};
+function mmss(s){var m=Math.floor(s/60), ss=Math.floor(s%60); return (m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):m)+':'+String(ss).padStart(2,'0');}
+function estado(t,err,p){ var e=document.createElement('div'); e.id='estado'; e.className='estado'+(err?' error':''); e.textContent=t;
+  if(p!==undefined){ var b=document.createElement('div'); b.className='barra'; b.innerHTML='<i style="width:'+Math.round(p*100)+'%"></i>'; e.appendChild(b); }
+  var m=$('marco'); m.innerHTML=''; m.appendChild(e); return e; }
+PARTES.forEach(function(p,i){
+  var b=document.createElement('button'); b.className='parte'; b.type='button';
+  b.innerHTML='<small>Parte '+(i+1)+' de '+PARTES.length+'</small><b></b><span>'+(p.min<=1?'1 minuto':p.min+' minutos')+(p.mb?', '+p.mb+' MB':'')+'</span>';
+  b.querySelector('b').textContent=p.titulo; b.onclick=function(){ver(i,b);}; $('partes').appendChild(b);
+});
+function pedirClave(i,boton,msg){
+  var e=estado(msg,true);
+  var f=document.createElement('form'); f.className='pedir';
+  f.innerHTML='<input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Llave de la Jornada 3" aria-label="Llave de la Jornada 3"><button class="boton" type="submit">Abrir</button>';
+  f.onsubmit=function(ev){ev.preventDefault(); var v=f.querySelector('input').value; if(v.trim()){guardarClave(C,v); ver(i,boton);}};
+  e.appendChild(f);
+}
+async function bajar(url){
+  var r=await fetch(url); if(!r.ok) throw new Error('No se encontró el archivo del video.');
+  var total=+r.headers.get('content-length')||0, lector=r.body&&r.body.getReader?r.body.getReader():null;
+  if(!lector) return new Uint8Array(await r.arrayBuffer());
+  var trozos=[], n=0;
+  while(true){ var x=await lector.read(); if(x.done) break; trozos.push(x.value); n+=x.value.length;
+    if(total) estado('Descargando… '+Math.round(n/total*100)+' %',false,n/total); }
+  var u=new Uint8Array(n), o=0; trozos.forEach(function(t){u.set(t,o);o+=t.length;}); return u;
+}
+async function ver(i,boton){
+  document.querySelectorAll('.parte').forEach(function(x){x.classList.toggle('on',x===boton);});
+  $('momentos').innerHTML='';
+  var clave=claveGuardada(C);
+  if(!clave){ pedirClave(i,boton,'Escriba la llave de la Jornada 3, la del anuncio de Canvas.'); return; }
+  try{
+    estado('Descargando…',false,0);
+    var u=await bajar(PARTES[i].archivo);
+    if(String.fromCharCode(u[0],u[1],u[2],u[3])!=='UDV1') throw new Error('El archivo no es un video del aula.');
+    estado('Abriendo el video…');
+    var k=await llaveDe(clave,u.slice(4,20),ITER);
+    var mp4=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(20,32)},k,u.slice(32));
+    if(urlActual) URL.revokeObjectURL(urlActual);
+    urlActual=URL.createObjectURL(new Blob([mp4],{type:'video/mp4'}));
+    var v=document.createElement('video'); v.controls=true; v.preload='metadata'; v.src=urlActual; v.setAttribute('playsinline','');
+    v.oncontextmenu=function(e){e.preventDefault();}; v.setAttribute('controlsList','nodownload');
+    $('marco').innerHTML=''; $('marco').appendChild(v);
+    PARTES[i].momentos.forEach(function(m){
+      var b=document.createElement('button'); b.type='button'; b.innerHTML='<code>'+mmss(m[0])+'</code><span></span>';
+      b.querySelector('span').textContent=m[1]; b.onclick=function(){ v.currentTime=m[0]; v.play(); v.scrollIntoView({behavior:'smooth',block:'center'}); };
+      $('momentos').appendChild(b);
+    });
+  }catch(e){
+    if(e&&e.name==='OperationError'){ olvidarClave(C); pedirClave(i,boton,'Esa llave no abre este video. Revísela en el anuncio de Canvas.'); }
+    else estado(e.message||'No se pudo abrir el video.',true);
+  }
+}
+})();
+</script>
+</body></html>
